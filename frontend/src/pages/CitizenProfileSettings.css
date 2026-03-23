@@ -1,0 +1,199 @@
+/* CitizenProfileSettings.css */
+
+.cps-page {
+  min-height: 100vh;
+  background: #f0f4ff;
+  padding: 28px 32px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #1a202c;
+}
+
+.cps-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cps-page-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 4px;
+}
+
+.cps-page-sub {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.cps-back-btn {
+  padding: 7px 16px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.cps-back-btn:hover {
+  background: #e8ecfc;
+  color: #3b5bdb;
+  border-color: #c5cff7;
+}
+
+/* ── Layout ── */
+.cps-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── Avatar card ── */
+.cps-avatar-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.cps-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ede9fe;
+  color: #6366f1;
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cps-avatar-email {
+  font-size: 13px;
+  color: #6b7280;
+  word-break: break-all;
+}
+
+.cps-avatar-role {
+  font-size: 12px;
+  font-weight: 600;
+  background: #e8ecfc;
+  color: #3b5bdb;
+  padding: 3px 12px;
+  border-radius: 20px;
+}
+
+/* ── Form card ── */
+.cps-form-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 28px;
+}
+
+.cps-alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.cps-alert-success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.cps-alert-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.cps-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cps-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cps-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cps-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.cps-input {
+  padding: 9px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #1a202c;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.cps-input:focus {
+  border-color: #3b5bdb;
+  box-shadow: 0 0 0 3px rgba(59,91,219,0.1);
+}
+
+.cps-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.cps-save-btn {
+  padding: 10px 28px;
+  background: #3b5bdb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cps-save-btn:hover {
+  background: #2f4ac0;
+}
+
+@media (max-width: 700px) {
+  .cps-page { padding: 20px 16px; }
+  .cps-layout { grid-template-columns: 1fr; }
+  .cps-form-row { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,588 @@
+/* StaffDashboard.css */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.sd-root {
+    min-height: 100vh;
+    background: #f0f4ff;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #1a202c;
+}
+
+/* ── Navbar ── */
+.sd-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    z-index: 200;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.sd-navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sd-logo-icon {
+    width: 36px;
+    height: 36px;
+    background: #3b5bdb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.sd-logo-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a202c;
+    line-height: 1.2;
+}
+
+.sd-logo-sub {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.sd-navbar-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.sd-dept-tag {
+    background: #e8ecfc;
+    color: #3b5bdb;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+}
+
+.sd-navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sd-icon-wrap {
+    position: relative;
+}
+
+.sd-icon-btn {
+    width: 38px;
+    height: 38px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #6b7280;
+    position: relative;
+    transition: background 0.15s, color 0.15s;
+}
+
+.sd-icon-btn:hover {
+    background: #e8ecfc;
+    color: #3b5bdb;
+    border-color: #c5cff7;
+}
+
+.sd-notif-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    border: 2px solid #fff;
+    animation: badgePop 0.3s ease;
+}
+
+@keyframes badgePop {
+    0% {
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Notification dropdown */
+.sd-notif-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 320px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 300;
+    overflow: hidden;
+    animation: dropDown 0.18s ease;
+}
+
+@keyframes dropDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sd-notif-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.sd-notif-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a202c;
+}
+
+.sd-notif-count {
+    background: #3b5bdb;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.sd-notif-body {
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.sd-notif-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px;
+    gap: 10px;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.sd-notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    width: 100%;
+    background: transparent;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    transition: background 0.12s;
+}
+
+.sd-notif-item:last-child {
+    border-bottom: none;
+}
+
+.sd-notif-item:hover {
+    background: #f8fafc;
+}
+
+.sd-notif-dot {
+    width: 8px;
+    height: 8px;
+    background: #3b5bdb;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+.sd-notif-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sd-notif-msg {
+    font-size: 13px;
+    color: #1a202c;
+    line-height: 1.5;
+}
+
+.sd-notif-date {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+/* Avatar */
+.sd-avatar-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e8ecfc;
+    color: #3b5bdb;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.15s;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.sd-avatar-btn:hover {
+    box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.2);
+}
+
+/* Profile dropdown */
+.sd-profile-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 220px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 300;
+    overflow: hidden;
+    animation: dropDown 0.18s ease;
+}
+
+.sd-profile-header {
+    padding: 14px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.sd-profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e8ecfc;
+    color: #3b5bdb;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sd-profile-email {
+    font-size: 12px;
+    color: #6b7280;
+    text-align: center;
+    word-break: break-all;
+}
+
+.sd-profile-dept {
+    font-size: 11px;
+    font-weight: 600;
+    background: #e8ecfc;
+    color: #3b5bdb;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+.sd-profile-divider {
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.sd-profile-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 13px;
+    color: #1a202c;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.12s;
+}
+
+.sd-profile-item:hover {
+    background: #f8fafc;
+}
+
+.sd-profile-item.sd-logout {
+    color: #991b1b;
+}
+
+.sd-profile-item.sd-logout:hover {
+    background: #fee2e2;
+}
+
+/* ── Main ── */
+.sd-main {
+    margin-top: 64px;
+    padding: 28px 32px;
+}
+
+/* Stats */
+.sd-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.sd-stat-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sd-stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: #3b5bdb;
+}
+
+.sd-stat-label {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Page header + tabs */
+.sd-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sd-page-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0;
+}
+
+.sd-tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.sd-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: #fff;
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    transition: background 0.15s, color 0.15s;
+}
+
+.sd-tab:hover {
+    background: #e8ecfc;
+    color: #3b5bdb;
+}
+
+.sd-tab-active {
+    background: #3b5bdb;
+    color: #fff;
+    border-color: #3b5bdb;
+}
+
+.sd-tab-active:hover {
+    background: #2f4ac0;
+    color: #fff;
+}
+
+.sd-tab-count {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 10px;
+}
+
+.sd-tab-active .sd-tab-count {
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+
+.sd-tab-count-green {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* Card / Table */
+.sd-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.sd-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    gap: 12px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.sd-table-wrap {
+    overflow-x: auto;
+}
+
+.sd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.sd-table thead tr {
+    background: #f8fafc;
+}
+
+.sd-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.sd-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1a202c;
+    vertical-align: middle;
+}
+
+.sd-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.sd-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.sd-num {
+    color: #6b7280;
+    font-size: 13px;
+    width: 36px;
+}
+
+.sd-title-cell {
+    font-weight: 500;
+}
+
+.sd-muted {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.sd-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sd-view-btn {
+    padding: 5px 12px;
+    background: #e8ecfc;
+    color: #3b5bdb;
+    border: 1px solid #c5cff7;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    transition: background 0.15s;
+}
+
+.sd-view-btn:hover {
+    background: #d0d9f8;
+}
+
+@media (max-width: 700px) {
+    .sd-main {
+        padding: 20px 16px;
+    }
+
+    .sd-navbar {
+        padding: 0 16px;
+    }
+
+    .sd-stats-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sd-navbar-center {
+        display: none;
+    }
+}

@@ -1,0 +1,392 @@
+/* VerifyStaff.css */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.vs-page {
+    min-height: 100vh;
+    background: #f0f4ff;
+    padding: 28px 32px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #1a202c;
+}
+
+.vs-loading {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #6b7280;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f0f4ff;
+}
+
+.vs-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #e2e8f0;
+    border-top-color: #3b5bdb;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+}
+
+.vs-spinner-sm {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.vs-toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 9999;
+    animation: toastIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.vs-toast-success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.vs-toast-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.vs-toast-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.vs-toast-success .vs-toast-icon {
+    background: #059669;
+    color: #fff;
+}
+
+.vs-toast-error .vs-toast-icon {
+    background: #dc2626;
+    color: #fff;
+}
+
+.vs-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.vs-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 4px;
+}
+
+.vs-sub {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.vs-back-btn {
+    padding: 7px 16px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    transition: background 0.15s;
+    white-space: nowrap;
+}
+
+.vs-back-btn:hover {
+    background: #e8ecfc;
+    color: #3b5bdb;
+    border-color: #c5cff7;
+}
+
+.vs-layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 20px;
+    align-items: start;
+}
+
+.vs-main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.vs-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+}
+
+.vs-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a202c;
+    margin-bottom: 16px;
+}
+
+.vs-profile-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.vs-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #e8ecfc;
+    color: #3b5bdb;
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vs-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.vs-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a202c;
+}
+
+.vs-email {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.vs-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.vs-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.vs-info-full {
+    grid-column: 1 / -1;
+}
+
+.vs-info-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.vs-info-value {
+    font-size: 14px;
+    color: #1a202c;
+    line-height: 1.5;
+}
+
+.vs-mono {
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.vs-status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.vs-dept-tag {
+    display: inline-block;
+    background: #e8ecfc;
+    color: #3b5bdb;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 14px;
+    border-radius: 20px;
+    width: fit-content;
+}
+
+.vs-cert-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vs-cert-wrap img {
+    max-width: 360px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    object-fit: contain;
+}
+
+.vs-open-link {
+    font-size: 13px;
+    color: #3b5bdb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.vs-open-link:hover {
+    text-decoration: underline;
+}
+
+.vs-action-card {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.vs-already-actioned {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.6;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 4px;
+}
+
+.vs-action-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 12px 0;
+}
+
+.vs-approve-btn {
+    width: 100%;
+    padding: 11px;
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s;
+}
+
+.vs-approve-btn:hover:not(:disabled) {
+    background: #a7f3d0;
+}
+
+.vs-approve-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.vs-reject-btn {
+    width: 100%;
+    padding: 11px;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s;
+}
+
+.vs-reject-btn:hover:not(:disabled) {
+    background: #fecaca;
+}
+
+.vs-reject-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 800px) {
+    .vs-page {
+        padding: 20px 16px;
+    }
+
+    .vs-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .vs-info-grid {
+        grid-template-columns: 1fr;
+    }
+}

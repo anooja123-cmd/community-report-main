@@ -1,0 +1,82 @@
+/* StaffNotifications.css */
+.sn-page {
+  min-height: 100vh; background: #f0f4ff;
+  padding: 28px 32px;
+  font-family: 'Segoe UI', system-ui, sans-serif; color: #1a202c;
+}
+.sn-page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+}
+.sn-page-title { font-size: 20px; font-weight: 700; color: #1a202c; margin: 0 0 4px; }
+.sn-page-sub   { font-size: 14px; color: #6b7280; margin: 0; }
+.sn-back-btn {
+  padding: 7px 16px; background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 6px; font-size: 13px; font-weight: 500; color: #6b7280;
+  cursor: pointer; font-family: 'Segoe UI', system-ui, sans-serif;
+  transition: background 0.15s; white-space: nowrap;
+}
+.sn-back-btn:hover { background: #e8ecfc; color: #3b5bdb; border-color: #c5cff7; }
+
+.sn-card {
+  background: #fff; border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08); overflow: hidden;
+}
+.sn-loading {
+  padding: 24px; display: flex; align-items: center;
+  gap: 10px; font-size: 14px; color: #6b7280;
+}
+.sn-spinner {
+  width: 16px; height: 16px; border: 2px solid #e2e8f0;
+  border-top-color: #3b5bdb; border-radius: 50%;
+  animation: spin 0.7s linear infinite; display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.sn-empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 48px 20px;
+  gap: 12px; color: #9ca3af; font-size: 14px;
+}
+
+.sn-detail { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.sn-detail-header { display: flex; align-items: flex-start; gap: 14px; }
+.sn-notif-dot-lg {
+  width: 12px; height: 12px; background: #3b5bdb; border-radius: 50%;
+  flex-shrink: 0; margin-top: 4px;
+}
+.sn-detail-info { display: flex; flex-direction: column; gap: 4px; }
+.sn-detail-msg  { font-size: 15px; font-weight: 600; color: #1a202c; }
+.sn-detail-date { font-size: 12px; color: #6b7280; }
+
+.sn-divider { height: 1px; background: #e2e8f0; }
+
+.sn-complaint-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  background: #f8fafc; border-radius: 8px; padding: 16px;
+  border: 1px solid #e2e8f0;
+}
+.sn-complaint-item { display: flex; flex-direction: column; gap: 4px; }
+.sn-complaint-full { grid-column: 1 / -1; }
+.sn-label {
+  font-size: 12px; font-weight: 500; color: #6b7280;
+  text-transform: uppercase; letter-spacing: 0.4px;
+}
+.sn-value { font-size: 14px; color: #1a202c; }
+.sn-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; white-space: nowrap; width: fit-content;
+}
+.sn-view-action { display: flex; justify-content: flex-end; }
+.sn-view-btn {
+  padding: 9px 20px; background: #3b5bdb; color: #fff;
+  border: none; border-radius: 6px; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: 'Segoe UI', system-ui, sans-serif;
+  transition: background 0.15s;
+}
+.sn-view-btn:hover { background: #2f4ac0; }
+
+@media (max-width: 600px) {
+  .sn-page { padding: 20px 16px; }
+  .sn-complaint-grid { grid-template-columns: 1fr; }
+}

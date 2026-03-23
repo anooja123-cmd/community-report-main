@@ -1,0 +1,108 @@
+/* StaffProfileSettings.css */
+.sps-page {
+  min-height: 100vh; background: #f0f4ff;
+  padding: 28px 32px;
+  font-family: 'Segoe UI', system-ui, sans-serif; color: #1a202c;
+}
+.sps-page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+}
+.sps-page-title { font-size: 20px; font-weight: 700; color: #1a202c; margin: 0 0 4px; }
+.sps-page-sub   { font-size: 14px; color: #6b7280; margin: 0; }
+.sps-back-btn {
+  padding: 7px 16px; background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 6px; font-size: 13px; font-weight: 500; color: #6b7280;
+  cursor: pointer; font-family: 'Segoe UI', system-ui, sans-serif;
+  transition: background 0.15s; white-space: nowrap;
+}
+.sps-back-btn:hover { background: #e8ecfc; color: #3b5bdb; border-color: #c5cff7; }
+
+.sps-layout { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start; }
+
+/* Avatar card */
+.sps-avatar-card {
+  background: #fff; border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 28px 20px; display: flex;
+  flex-direction: column; align-items: center; gap: 10px; text-align: center;
+}
+.sps-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: #e8ecfc; color: #3b5bdb;
+  font-size: 26px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.sps-avatar-email { font-size: 12px; color: #6b7280; word-break: break-all; }
+.sps-dept-tag {
+  font-size: 12px; font-weight: 600;
+  background: #e8ecfc; color: #3b5bdb; padding: 3px 12px; border-radius: 20px;
+}
+.sps-role-tag {
+  font-size: 12px; color: #6b7280;
+}
+
+/* Form card */
+.sps-form-card {
+  background: #fff; border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08); padding: 28px;
+}
+.sps-alert {
+  padding: 10px 14px; border-radius: 6px; font-size: 13px; margin-bottom: 18px;
+}
+.sps-alert-success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.sps-alert-error   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+.sps-form { display: flex; flex-direction: column; gap: 18px; }
+.sps-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sps-form-group { display: flex; flex-direction: column; gap: 6px; }
+.sps-label { font-size: 13px; font-weight: 500; color: #6b7280; }
+
+.sps-section-label {
+  font-size: 13px; font-weight: 600; color: #3b5bdb;
+  background: #e8ecfc; padding: 6px 12px; border-radius: 6px; display: inline-block;
+}
+
+.sps-input {
+  padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 6px;
+  font-size: 14px; font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #1a202c; outline: none; width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s; background: #fff; box-sizing: border-box;
+}
+.sps-input:focus { border-color: #3b5bdb; box-shadow: 0 0 0 3px rgba(59,91,219,0.1); }
+
+.sps-pw-wrap { position: relative; display: flex; align-items: center; }
+.sps-pw-wrap .sps-input { padding-right: 38px; }
+.sps-eye-btn {
+  position: absolute; right: 10px; background: transparent; border: none;
+  cursor: pointer; color: #6b7280; display: flex; align-items: center;
+  transition: color 0.15s;
+}
+.sps-eye-btn:hover { color: #3b5bdb; }
+
+.sps-match { font-size: 12px; margin-top: 4px; }
+.sps-match.ok   { color: #065f46; }
+.sps-match.fail { color: #991b1b; }
+
+.sps-form-footer { display: flex; justify-content: flex-end; padding-top: 4px; }
+.sps-save-btn {
+  padding: 10px 28px; background: #3b5bdb; color: #fff;
+  border: none; border-radius: 6px; font-size: 14px; font-weight: 600;
+  font-family: 'Segoe UI', system-ui, sans-serif; cursor: pointer;
+  transition: background 0.15s; display: flex; align-items: center; gap: 8px; min-height: 40px;
+}
+.sps-save-btn:hover:not(:disabled) { background: #2f4ac0; }
+.sps-save-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.sps-spinner {
+  width: 15px; height: 15px; border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin 0.7s linear infinite; display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 700px) {
+  .sps-page { padding: 20px 16px; }
+  .sps-layout { grid-template-columns: 1fr; }
+  .sps-form-row { grid-template-columns: 1fr; }
+}
